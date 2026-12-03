@@ -1,33 +1,45 @@
 # Vivero Hoja
 
-Sitio web de un vivero ficticio de plantas de interior en San Isidro, Buenos Aires. Pre-entrega del proyecto del curso de desarrollo web.
+Tienda online de un vivero ficticio de plantas de interior en San Isidro, Buenos Aires. Proyecto final del curso de desarrollo web: muestra las plantas desde un archivo de datos, permite armar un carrito de compras y enviar un mensaje de contacto.
 
 **Sitio publicado:** https://aylingarin.github.io/vivero-hoja/
 
-## Propósito
+## Qué hace
 
-Presentar el vivero, mostrar las plantas disponibles, compartir reseñas de clientes y permitir enviar una consulta por un formulario de contacto.
+- **Plantas:** se cargan con `fetch` desde `data/productos.json` y se muestran en cards con imagen, nombre, descripción y precio.
+- **Carrito:** se agregan plantas desde las cards, el contador se actualiza en tiempo real y todo se guarda en `localStorage`, así que no se pierde al recargar.
+- **Edición del carrito:** se puede cambiar la cantidad, eliminar plantas, vaciar el carrito y simular la compra. El total se recalcula solo.
+- **Contacto:** formulario validado con JavaScript (campos requeridos y formato de correo) y enviado con [Formspree](https://formspree.io), más un mapa de Google Maps (iframe).
+- **Reseñas:** distribuidas con CSS Grid.
+- **Diseño responsivo:** Bootstrap, Flexbox, Grid y Media Queries.
+- **Accesibilidad y SEO:** HTML semántico, `alt` en las imágenes, enlace para saltar al contenido, navegación con teclado, `aria-live` en los mensajes y metaetiquetas en cada página.
 
-## Qué incluye
+## Estructura
 
-- HTML semántico: `header`, `nav`, `main`, `section` y `footer`.
-- Lista de navegación con enlaces internos.
-- Productos en cards con Flexbox.
-- Reseñas con CSS Grid.
-- Formulario de contacto con Formspree y mapa de Google Maps (iframe).
-- Media Queries para que el contacto se adapte a pantallas chicas.
-- Archivo `styles.css` con Google Fonts y fondo con degradado.
+```
+vivero-hoja/
+├── index.html
+├── README.md
+├── css/
+│   └── styles.css
+├── js/
+│   └── script.js
+├── data/
+│   └── productos.json
+├── img/
+│   ├── logo.svg
+│   └── (imágenes de las plantas)
+└── pages/
+    ├── productos.html
+    ├── carrito.html
+    ├── resenas.html
+    └── contacto.html
+```
 
-## Archivos
+## Rutas relativas
 
-- `index.html`
-- `styles.css`
-- `README.md`
+Las páginas de `pages/` llegan a las demás carpetas con `../`: por ejemplo `../css/styles.css`, `../img/logo.svg` y `../data/productos.json`. El `index.html`, que está en la raíz, usa `css/styles.css`, `img/logo.svg` y `pages/productos.html`.
 
-## Formulario
+## Tecnologías
 
-El formulario de contacto envía los datos a través de [Formspree](https://formspree.io), que los reenvía por correo.
-
-## Publicación
-
-El sitio está publicado con GitHub Pages: *Settings → Pages → Source: rama `main`, carpeta `/ (root)`*.
+HTML5, CSS3, Bootstrap 5, JavaScript (fetch, DOM, localStorage), Google Fonts y Formspree.

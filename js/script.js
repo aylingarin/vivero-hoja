@@ -1,12 +1,18 @@
 // ---------- Configuración ----------
-const API_URL = "https://fakestoreapi.com/products";
-const CLAVE_CARRITO = "carrito";
+// La ruta es relativa a la página que carga el script: desde pages/ hay que subir
+// una carpeta (../) para llegar a data/. Lo mismo pasa con las imágenes.
+const DATOS_URL = "../data/productos.json";
+const CLAVE_CARRITO = "carritoVivero";
 
 let productos = [];
 
 // ---------- Utilidades ----------
 function formatearPrecio(numero) {
-  return numero.toLocaleString("en-US", { style: "currency", currency: "USD" });
+  return numero.toLocaleString("es-AR", {
+    style: "currency",
+    currency: "ARS",
+    maximumFractionDigits: 0,
+  });
 }
 
 function mostrarMensaje(texto, tipo = "success") {
@@ -49,15 +55,16 @@ function agregarAlCarrito(id) {
   } else {
     carrito.push({
       id: producto.id,
-      title: producto.title,
-      price: producto.price,
-      image: producto.image,
+      nombre: producto.nombre,
+      precio: producto.precio,
+      img: producto.img,
+      alt: producto.alt,
       cantidad: 1,
     });
   }
 
   guardarCarrito(carrito);
-  mostrarMensaje('"' + producto.title + '" se agregó al carrito.');
+  mostrarMensaje('"' + producto.nombre + '" se agregó al carrito.');
 }
 
 // ---------- Página de productos (fetch + cards) ----------
@@ -66,7 +73,7 @@ async function cargarProductos() {
   if (!lista) return;
 
   try {
-    const respuesta = await fetch(API_URL);
+    const respuesta = await fetch(DATOS_URL);
     if (!respuesta.ok) {
       throw new Error("Error " + respuesta.status);
     }
@@ -75,7 +82,7 @@ async function cargarProductos() {
   } catch (error) {
     console.error(error);
     lista.innerHTML = "";
-    mostrarMensaje("No pudimos cargar los productos. Intentá de nuevo más tarde.", "danger");
+    mostrarMensaje("No pudimos cargar las plantas. Intentá de nuevo más tarde.", "danger");
   }
 }
 
@@ -85,9 +92,10 @@ function mostrarProductos(lista) {
   productos.forEach((producto) => {
     lista.innerHTML += `
       <article class="card-producto">
-        <img src="${producto.image}" alt="${producto.title}" loading="lazy">
-        <h2 class="h6">${producto.title}</h2>
-        <p class="precio">${formatearPrecio(producto.price)}</p>
+        <img src="../${producto.img}" alt="${producto.alt}" loading="lazy">
+        <h2 class="h5">${producto.nombre}</h2>
+        <p>${producto.descripcion}</p>
+        <p class="precio">${formatearPrecio(producto.precio)}</p>
         <button type="button" class="btn btn-success" data-id="${producto.id}">
           Agregar al carrito
         </button>
@@ -111,7 +119,7 @@ function renderCarrito() {
   const carrito = obtenerCarrito();
 
   if (carrito.length === 0) {
-    contenedor.innerHTML = '<p>Tu carrito está vacío. <a href="productos.html">Ver productos</a></p>';
+    contenedor.innerHTML = '<p>Tu carrito está vacío. <a href="productos.html">Ver plantas</a></p>';
     return;
   }
 
@@ -119,25 +127,25 @@ function renderCarrito() {
   let total = 0;
 
   carrito.forEach((producto) => {
-    const subtotal = producto.price * producto.cantidad;
+    const subtotal = producto.precio * producto.cantidad;
     total += subtotal;
 
     filas += `
       <tr>
         <td>
-          <img src="${producto.image}" alt="${producto.title}" class="img-carrito">
-          ${producto.title}
+          <img src="../${producto.img}" alt="${producto.alt}" class="img-carrito">
+          ${producto.nombre}
         </td>
-        <td>${formatearPrecio(producto.price)}</td>
+        <td>${formatearPrecio(producto.precio)}</td>
         <td>
           <input type="number" min="1" value="${producto.cantidad}"
                  class="form-control input-cantidad" data-id="${producto.id}"
-                 aria-label="Cantidad de ${producto.title}">
+                 aria-label="Cantidad de ${producto.nombre}">
         </td>
         <td>${formatearPrecio(subtotal)}</td>
         <td>
           <button type="button" class="btn btn-outline-danger btn-sm btn-eliminar"
-                  data-id="${producto.id}" aria-label="Eliminar ${producto.title}">
+                  data-id="${producto.id}" aria-label="Eliminar ${producto.nombre}">
             Eliminar
           </button>
         </td>
@@ -185,7 +193,7 @@ function eliminarDelCarrito(id) {
   const carrito = obtenerCarrito().filter((p) => p.id !== id);
   guardarCarrito(carrito);
   renderCarrito();
-  mostrarMensaje("Producto eliminado del carrito.", "info");
+  mostrarMensaje("Planta eliminada del carrito.", "info");
 }
 
 function iniciarCarrito() {

@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "nombre": "Monstera",
+    "descripcion": "Hojas grandes y perforadas. Le gusta la luz indirecta.",
+    "precio": 28000,
+    "img": "img/monstera.svg",
+    "alt": "Monstera en una maceta azul"
+  },
+  {
+    "id": 2,
+    "nombre": "Potus",
+    "descripcion": "Crece en cascada y aguanta olvidos de riego.",
+    "precio": 14500,
+    "img": "img/potus.svg",
+    "alt": "Potus colgante en una maceta amarilla"
+  },
+  {
+    "id": 3,
+    "nombre": "Sansevieria",
+    "descripcion": "Casi indestructible. Necesita poca luz y poca agua.",
+    "precio": 18000,
+    "img": "img/sansevieria.svg",
+    "alt": "Sansevieria en una maceta gris"
+  },
+  {
+    "id": 4,
+    "nombre": "Helecho",
+    "descripcion": "Pide humedad y sombra. Ideal para el baño.",
+    "precio": 12000,
+    "img": "img/helecho.svg",
+    "alt": "Helecho en una maceta verde"
+  },
+  {
+    "id": 5,
+    "nombre": "Suculentas",
+    "descripcion": "Sol directo y riego cada dos semanas.",
+    "precio": 6500,
+    "img": "img/suculentas.svg",
+    "alt": "Suculenta en una maceta rosa"
+  },
+  {
+    "id": 6,
+    "nombre": "Ficus lyrata",
+    "descripcion": "Hojas con forma de violín. Necesita mucha luz.",
+    "precio": 42000,
+    "img": "img/ficus.svg",
+    "alt": "Ficus lyrata en una maceta negra"
+  }
+]
