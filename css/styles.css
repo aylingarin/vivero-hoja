@@ -1,0 +1,153 @@
+/* Fuentes (Google Fonts se importan en el HTML) */
+body {
+  font-family: "Outfit", sans-serif;
+  background-color: #f2f5ee;
+  color: #16261d;
+}
+
+h1, h2, h3, h4, .navbar-brand {
+  font-family: "Young Serif", serif;
+  font-weight: 400;
+}
+
+/* Enlace para saltar al contenido (accesibilidad con teclado) */
+.skip-link {
+  position: absolute;
+  left: 10px;
+  top: -60px;
+  padding: 10px 16px;
+  background-color: #e8b422;
+  color: #16261d;
+  z-index: 2000;
+}
+
+.skip-link:focus {
+  top: 10px;
+}
+
+/* Header y lista de navegación */
+header .navbar {
+  background-color: #1f3d2b;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus {
+  color: #e8b422;
+}
+
+.navbar .nav-link.active {
+  color: #e8b422;
+  font-weight: 600;
+}
+
+/* Inicio: fondo con degradado */
+.inicio {
+  padding: 100px 20px;
+  text-align: center;
+  color: white;
+  background: linear-gradient(160deg, #2f6b3f, #1f3d2b);
+}
+
+.inicio h1 {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+/* Productos: Flexbox */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.card-producto {
+  flex: 1 1 240px;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  background-color: white;
+  border-radius: 10px;
+}
+
+.card-producto img {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  margin-bottom: 15px;
+}
+
+.card-producto h2 {
+  flex: 1;
+}
+
+.precio {
+  font-weight: 600;
+  color: #2f6b3f;
+}
+
+/* Carrito */
+.img-carrito {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  margin-right: 10px;
+}
+
+.input-cantidad {
+  width: 80px;
+}
+
+/* Reseñas: Grid */
+.resenas {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.resena {
+  padding: 20px;
+  background-color: #dfe9d6;
+  border-radius: 10px;
+}
+
+/* Contacto */
+.contacto {
+  display: flex;
+  gap: 30px;
+}
+
+.contacto-form {
+  flex: 1;
+}
+
+.contacto iframe {
+  flex: 1;
+  min-height: 300px;
+  border: 0;
+  border-radius: 10px;
+}
+
+/* Footer */
+body > footer {
+  padding: 20px;
+  text-align: center;
+  background-color: #1f3d2b;
+  color: white;
+}
+
+/* Media Queries */
+@media (max-width: 800px) {
+  .contacto {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 600px) {
+  .resenas {
+    grid-template-columns: 1fr;
+  }
+
+  .inicio h1 {
+    font-size: 2rem;
+  }
+}
